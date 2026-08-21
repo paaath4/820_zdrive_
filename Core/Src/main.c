@@ -25,7 +25,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "ZDrive.h"
+#include "FD_Canqueue.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -105,6 +106,28 @@ int main(void)
   MX_UART7_Init();
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
+  /* ---- ZDrive / FDCAN2 初始化 ---- */
+  CAN_Queue_InitAll();                              
+
+  {
+    FDCAN_FilterTypeDef sFilterConfig = {0};
+    sFilterConfig.IdType       = FDCAN_STANDARD_ID;
+    sFilterConfig.FilterIndex  = 0;
+    sFilterConfig.FilterType   = FDCAN_FILTER_MASK;
+    sFilterConfig.FilterConfig = FDCAN_FILTER_TO_RXFIFO0;
+    sFilterConfig.FilterID1    = 0;
+    sFilterConfig.FilterID2    = 0; 
+    HAL_FDCAN_ConfigFilter(&hfdcan2, &sFilterConfig);
+  }
+
+  HAL_FDCAN_Start(&hfdcan2);
+  HAL_FDCAN_ActivateNotification(&hfdcan2, FDCAN_IT_RX_FIFO0_NEW_MESSAGE, 0);
+
+  ZdriveInit();
+  for (uint8_t i = 0; i < MOTOR_ZDRIVE_COUNT; i++)
+  {
+    Zmotor[i].Begin = true; 
+  }
 
   /* USER CODE END 2 */
 
@@ -115,6 +138,9 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    FDCAN_AllTxProcess(); 
+    ZdriveFunc();         
+    HAL_Delay(1);      
   }
   /* USER CODE END 3 */
 }
@@ -178,6 +204,19 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
+/* FDCAN2 RX FIFO0 中断回调 */
+void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
+{
+  FDCAN_RxHeaderTypeDef RxHeader = {0};
+  uint8_t RxData[8] = {0};
+
+  if ((RxFifo0ITs & FDCAN_IT_RX_FIFO0_NEW_MESSAGE) == 0U)
+  {
+    return;
+  }
+  HAL_FDCAN_GetRxMessage(hfdcan, FDCAN_RX_FIFO0, &RxHeader, RxData);
+  ZdriveReceive(RxHeader, RxData, 1U); /* bus=1 → FDCAN2 */
+}
 
 /* USER CODE END 4 */
 

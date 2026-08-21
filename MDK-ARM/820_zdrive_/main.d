@@ -42,3 +42,9 @@
 820_zdrive_\main.o: ../Core/Inc/tim.h
 820_zdrive_\main.o: ../Core/Inc/usart.h
 820_zdrive_\main.o: ../Core/Inc/gpio.h
+820_zdrive_\main.o: ..\motor\Inc\ZDrive.h
+820_zdrive_\main.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdbool.h
+820_zdrive_\main.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdlib.h
+820_zdrive_\main.o: ..\motor\Inc\FD_Canqueue.h
+820_zdrive_\main.o: D:\keil5\ARM\ARMCC\Bin\..\include\string.h
+820_zdrive_\main.o: ..\motor\Inc\motor_config.h

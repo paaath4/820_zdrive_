@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>USE_PWR_LDO_SUPPLY,USE_HAL_DRIVER,STM32H723xx</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32H7xx/Include;../Drivers/CMSIS/Include;..\motor\Inc;..\motor\Inc</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32H7xx/Include;../Drivers/CMSIS/Include;..\motor\Inc</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -563,6 +563,11 @@
               <FileName>ZDrive.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\motor\Src\ZDrive.c</FilePath>
+            </File>
+            <File>
+              <FileName>FD_Canqueue.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\motor\Src\FD_Canqueue.c</FilePath>
             </File>
           </Files>
         </Group>
